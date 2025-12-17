@@ -30,7 +30,7 @@ console.log(secondBurger.ingredients[0]); // verrá stampato ancora "Salad"
 // Senza lanciare il codice, riesci a prevedere cosa viene stampato in console?
 // Verrá stampato "Salad" per lo stesso motivo dello snack precedente, riferimento allo stesso oggetto
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
-// Sono stati creati due oggetti in memoria che peró hanno al loro interno lo stesso riferimento all'oggetto ingredients
+// Sono stati creati 3 oggetti in memoria che peró hanno al loro interno lo stesso riferimento all'oggetto ingredients
 
 
 // ###################################################
@@ -111,11 +111,11 @@ secondBurger.maker.name = "Chef Hyur";
 ​
 console.log(hamburger.maker.name); // "Chef Hyur"
 console.log(secondBurger.maker.name); // "Chef Hyur"
-console.log(hamburger.maker.restaurant.name); // "Hyur's Burgers"
-console.log(secondBurger.maker.restaurant.name); // "Hyur's Burgers"
+console.log(hamburger.maker.restaurant.name); // "Hyur's II"
+console.log(secondBurger.maker.restaurant.name); // "Hyur's II"
 // Senza lanciare il codice, riesci a prevedere cosa viene stampato in console?
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
-// Sono stati creati 7 oggetti in memoria
+// Sono stati creati 5 oggetti in memoria
 
 
 // ###################################################
@@ -145,3 +145,28 @@ const chef2 = {
 }
 // Qual è il metodo migliore per clonare l’oggetto chef, e perché?
 // chef3 = {...chef2, restaurant{...chef2.restaurant, address{...chef2.restaurant.address}}}
+
+
+// ###################################################
+
+
+// 🎯 Snack 7 (Bonus)
+// Crea una funzione che permette la copia profonda (deep copy) di un oggetto, che copia anche i suoi metodi (proprietà che contengono funzioni). Usa l’oggetto di Code Question 6 come test.
+
+// ⚠️ Serve usare una funzione ricorsiva! (fai un po’ di ricerca).
+function deepCopy(obj) {
+    if (typeof obj !== 'object'){
+        return obj;
+    }
+    const copy = {};
+    for(const key in obj){
+        const value = obj[key];
+        if (typeof value !== 'object') {
+            copy[key] = value;
+        } else {
+            copy[key]  = deepCopy(value);
+        }
+    }
+}
+const copyChef = deepCopy(chef2)
+console.log(copyChef);
