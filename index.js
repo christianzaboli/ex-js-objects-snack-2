@@ -24,11 +24,13 @@ const hamburger2 = {
 const secondBurger = {...hamburger2};
 secondBurger.ingredients[0] = "Salad";
 ​
-console.log(hamburger2.ingredients[0]); // ?
-console.log(secondBurger.ingredients[0]); // ?
+console.log(hamburger2.ingredients[0]); // verrá stampato "Salad"
+console.log(secondBurger.ingredients[0]); // verrá stampato ancora "Salad"
 // P.S.: Ricordati che gli Array, come gli oggetti, sono dei Reference Type (Tipi di Riferimento)!
 // Senza lanciare il codice, riesci a prevedere cosa viene stampato in console?
+// Verrá stampato "Salad" per lo stesso motivo dello snack precedente, riferimento allo stesso oggetto
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
+// Sono stati creati due oggetti in memoria che peró hanno al loro interno lo stesso riferimento all'oggetto ingredients
 
 
 // ###################################################
@@ -52,7 +54,7 @@ const hamburger3 = {
 const secondBurger = structuredClone(hamburger3);
 const thirdBurger = structuredClone(hamburger3);
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
-// ​
+//​ Sono stati creati 9 oggetti in memoria
 
 
 // ###################################################
@@ -78,6 +80,8 @@ const restaurant = {
 };
 // Qual è il metodo migliore per clonare l’oggetto chef, e perché?
 // Qual è il metodo migliore per clonare l’oggetto restaurant, e perché?
+// Il metodo migliore per clonare l'oggetto chef é usare lo spread operator, perché cosi il metodo makeBurger viene ripreso;
+// mentre per l'oggetto restaurant il metodo migliore é structuredClone() perché cosí vengono copiati gli oggetti annidati e complessi 
 
 
 // ###################################################
@@ -105,9 +109,39 @@ const secondBurger = {...hamburger};
 secondBurger.maker.restaurant = newRestaurant;
 secondBurger.maker.name = "Chef Hyur";
 ​
-console.log(hamburger.maker.name); // ?
-console.log(secondBurger.maker.name); // ?
-console.log(hamburger.maker.restaurant.name); // ?
-console.log(secondBurger.maker.restaurant.name); // ?
+console.log(hamburger.maker.name); // "Chef Hyur"
+console.log(secondBurger.maker.name); // "Chef Hyur"
+console.log(hamburger.maker.restaurant.name); // "Hyur's Burgers"
+console.log(secondBurger.maker.restaurant.name); // "Hyur's Burgers"
 // Senza lanciare il codice, riesci a prevedere cosa viene stampato in console?
 // Quanti oggetti sono stati creati in memoria durante l'esecuzione di questo codice?
+// Sono stati creati 7 oggetti in memoria
+
+
+// ###################################################
+
+
+// 🎯 Code Question 6 (Bonus)
+const chef2 = {
+    name: "Chef Hyur",
+    age: 29,
+    makeBurger: (num = 1) => {
+        console.log(`Ecco ${num} hamburger per te!`);
+    },
+    restaurant: {
+        name: "Hyur's Burgers",
+        welcomeClient: () => {
+            console.log("Benvenuto!");
+        },
+        address: {
+            street: 'Main Street',
+            number: 123,
+            showAddress: () => {
+                console.log("Main Street 123");
+            }
+        },
+        isOpen: true,
+    }
+}
+// Qual è il metodo migliore per clonare l’oggetto chef, e perché?
+// chef3 = {...chef2, restaurant{...chef2.restaurant, address{...chef2.restaurant.address}}}
